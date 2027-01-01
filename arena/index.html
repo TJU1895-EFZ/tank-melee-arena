@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>坦克混战锦标赛 · 赛场</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>坦克混战锦标赛 <span class="subtitle">赛场 · 裁判系统</span></h1>
+    <div class="controls">
+      <label>循环赛局数
+        <input id="rounds-input" type="number" min="1" max="20" value="5">
+      </label>
+      <button id="btn-start" disabled>▶ 开始锦标赛</button>
+      <button id="btn-pause" disabled>暂停</button>
+      <select id="speed-select" title="观赛速度">
+        <option value="0.5">0.5×</option>
+        <option value="1" selected>1×</option>
+        <option value="2">2×</option>
+        <option value="4">4×</option>
+      </select>
+      <button id="btn-export" disabled>导出战报 JSON</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage">
+      <div id="hud">待开赛</div>
+      <div class="canvas-wrap">
+        <canvas id="arena" width="960" height="640"></canvas>
+        <div id="banner" class="hidden"></div>
+      </div>
+    </section>
+
+    <aside>
+      <section>
+        <h2>选手加载</h2>
+        <div id="bot-list"></div>
+      </section>
+      <section>
+        <h2>记分板</h2>
+        <table id="scoreboard">
+          <thead>
+            <tr>
+              <th>#</th><th>坦克</th><th>作者模型</th>
+              <th>总分</th><th>击杀</th><th>各局名次</th>
+            </tr>
+          </thead>
+          <tbody id="scoreboard-body"></tbody>
+        </table>
+      </section>
+      <section>
+        <h2>赛事日志</h2>
+        <div id="log"></div>
+      </section>
+    </aside>
+  </main>
+
+  <footer>
+    赛场即公器。物理规格与 <code>BOT_BRIEF.md</code> 第 3 节逐条一致，接受公开审计 —— 详见 <code>arena/README.md</code>。
+  </footer>
+
+  <!-- 选手清单由 node build.mjs 生成（只读文件夹/文件名，不读脚本内容） -->
+  <script src="bots_manifest.js"></script>
+  <script src="js/mapgen.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/match.js"></script>
+  <script src="js/tournament.js"></script>
+  <script src="js/loader.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
